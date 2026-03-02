@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Umaima Ehsan – CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0f1117;
+      --accent: #1a56db;
+      --accent-light: #dbeafe;
+      --muted: #64748b;
+      --rule: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 40px 20px 60px;
+    }
+
+    /* ── WRAPPER ── */
+    .cv {
+      width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.10);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    /* ── HEADER ── */
+    .cv-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 44px 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cv-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(26,86,219,0.25);
+    }
+    .cv-header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: 100px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(26,86,219,0.12);
+    }
+    .header-inner { position: relative; z-index: 1; }
+
+    .cv-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .cv-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 22px;
+    }
+    .cv-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+    .cv-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .cv-contact-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── BODY ── */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    /* ── LEFT SIDEBAR ── */
+    .cv-left {
+      background: #f1f5f9;
+      padding: 36px 28px;
+      border-right: 1px solid var(--rule);
+    }
+
+    /* ── RIGHT MAIN ── */
+    .cv-right {
+      padding: 36px 40px;
+    }
+
+    /* ── SECTIONS ── */
+    .section { margin-bottom: 30px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* Profile */
+    .profile-text {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #374151;
+    }
+
+    /* Skills */
+    .skill-item {
+      margin-bottom: 11px;
+    }
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .skill-level { color: var(--muted); font-weight: 400; }
+    .skill-bar-bg {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    /* Tag pills */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Soft skills list */
+    .soft-list { list-style: none; }
+    .soft-list li {
+      font-size: 13px;
+      color: #374151;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .soft-list li:last-child { border-bottom: none; }
+    .soft-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Languages */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--rule);
+      color: #374151;
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-level {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* Education & Experience entries */
+    .entry { margin-bottom: 20px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 3px;
+    }
+    .entry-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .entry-date {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--accent-light);
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .entry-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .entry-body {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.65;
+    }
+    .entry-body ul {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+    .entry-body ul li { margin-bottom: 3px; }
+
+    /* Project cards */
+    .project-card {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .project-card:last-child { margin-bottom: 0; }
+    .project-card:hover {
+      box-shadow: 0 4px 16px rgba(26,86,219,0.08);
+      border-color: #bfdbfe;
+    }
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .project-desc {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    /* Awards / achievements */
+    .achievement {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .achievement-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .achievement-text { font-size: 13px; color: #374151; line-height: 1.6; }
+    .achievement-text strong { color: var(--ink); }
+
+    /* ── FOOTER ── */
+    .cv-footer {
+      background: var(--ink);
+      color: #94a3b8;
+      text-align: center;
+      font-size: 11.5px;
+      padding: 14px;
+      letter-spacing: 0.5px;
+    }
+
+   
+  </style>
+</head>
+<body>
+
+<div class="cv">
+
+  <!-- HEADER -->
+  <div class="cv-header">
+    <div class="header-inner">
+      <div class="cv-name">Umaima Ehsan</div>
+      <div class="cv-title">BSCS Student · Air University · 3rd Semester</div>
+      <div class="cv-contacts">
+        <div class="cv-contact-item"><span class="dot"></span> 241835@students.au.edu.pk</div>
+        <div class="cv-contact-item"><span class="dot"></span> +92-330-5535751</div>
+        <div class="cv-contact-item"><span class="dot"></span> Islamabad, Pakistan</div>
+        <div class="cv-contact-item"><span class="dot"></span> github.com/umaimaehsan</div>
+        <div class="cv-contact-item"><span class="dot"></span> linkedin.com/in/umaimaehsan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="cv-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="cv-left">
+
+      <!-- Profile -->
+      <div class="section">
+        <div class="section-title">Profile</div>
+        <p class="profile-text">
+          Motivated 3rd-semester Computer Science student at Air University with a strong foundation in programming and web technologies. Passionate about building clean, user-friendly interfaces and solving complex problems through code.
+        </p>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="section">
+        <div class="section-title">Technical Skills</div>
+
+        <div class="skill-item">
+          <div class="skill-label"><span>HTML5 & CSS3</span><span class="skill-level">Proficient</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>C++ / OOP</span><span class="skill-level">Intermediate</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>SQL / Databases</span><span class="skill-level">Intermediate</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Git & GitHub</span><span class="skill-level">Familiar</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>JavaScript</span><span class="skill-level">Beginner</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:40%"></div></div>
+        </div>
+
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag">Bootstrap</span>
+          <span class="tag">Data Structures</span>
+          <span class="tag">Linux</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="section">
+        <div class="section-title">Languages</div>
+        <div class="lang-item"><span>Urdu</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span>English</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span>Punjabi</span><span class="lang-level">Conversational</span></div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="section">
+        <div class="section-title">Soft Skills</div>
+        <ul class="soft-list">
+          <li>Problem Solving</li>
+          <li>Team Collaboration</li>
+          <li>Time Management</li>
+          <li>Communication</li>
+          <li>Adaptability</li>
+          <li>Critical Thinking</li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT MAIN -->
+    <main class="cv-right">
+
+      <!-- Education -->
+      <div class="section">
+        <div class="section-title">Education</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Bachelor of Science in Computer Science</div>
+            <div class="entry-date">2023 – 2027</div>
+          </div>
+          <div class="entry-subtitle">Air University, Islamabad · Currently in 3rd Semester</div>
+          <div class="entry-body">
+            CGPA: <strong>3.0 / 4.0</strong> &nbsp;·&nbsp; Relevant coursework: Data Structures, OOP, Discrete Mathematics, Digital Logic Design, Database Systems, Calculus.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Intermediate (Pre-Medical)</div>
+            <div class="entry-date">2021 – 2023</div>
+          </div>
+          <div class="entry-subtitle">FDC , Risalpur</div>
+          <div class="entry-body">Percentage / Grade: <strong>90%</strong></div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <div class="section-title">Projects</div>
+
+        <div class="project-card">
+          <div class="project-title">Modern Calculator UI</div>
+          <div class="project-desc">
+            Designed and developed a fully responsive scientific calculator interface using HTML5 & CSS3. Implemented clean grid-based layout with keyboard support and smooth button-press animations.
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title">University Class Timetable System</div>
+          <div class="project-desc">
+            Developed a structured, print-friendly timetable layout replicating Air University's scheduling format. Used CSS Grid for precise slot alignment across multiple departments.
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">CSS Grid</span><span class="tag">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title">Facebook Clone (Login & Homepage)</div>
+          <div class="project-desc">
+            Recreated Facebook's login page and news feed homepage using Bootstrap 5. Includes stories section, post composer, news feed cards, and responsive sidebar layout.
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <div class="section-title">Experience</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Frontend Development Intern</div>
+            <div class="entry-date">Summer 2024</div>
+          </div>
+          <div class="entry-subtitle"> Islamabad</div>
+          <div class="entry-body">
+            <ul>
+              <li>Built and maintained responsive UI components using HTML, CSS, and Bootstrap.</li>
+              <li>Collaborated with senior developers on client-facing web pages.</li>
+              <li>Participated in daily standups and followed Agile development practices.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Achievements -->
+      <div class="section">
+        <div class="section-title">Achievements & Extracurriculars</div>
+
+        <div class="achievement">
+          <div class="achievement-icon">🏆</div>
+          <div class="achievement-text"><strong>Dean's List / High Achiever</strong> — Maintained CGPA above 3.0 in consecutive semesters at Air University.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">💡</div>
+          <div class="achievement-text"><strong>Hackathon Participant</strong> — Participated in hackathon, developing a prototype web app within 24 hours.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">🎓</div>
+          <div class="achievement-text"><strong>ACM / GDSC Member</strong> — Active member of the university's computing society; attended workshops on cloud computing and open source.</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">📜</div>
+          <div class="achievement-text"><strong>Responsive Web Design Certificate</strong> — freeCodeCamp (300 hours), covering HTML5, CSS3, Flexbox, and CSS Grid.</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="cv-foo
